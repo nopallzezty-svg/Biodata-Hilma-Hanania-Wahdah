@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8e9e5">
+
+    <title>My Little Diary ♡</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --cream: #f8e9e5;
+            --paper: #fffaf5;
+            --pink: #f5c9d0;
+            --dusty: #d98c9b;
+            --rose: #a95e70;
+            --brown: #58434a;
+            --border: #edc4c7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--brown);
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            opacity: .35;
+            background-image: radial-gradient(#d98c9b .6px, transparent .6px);
+            background-size: 15px 15px;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 72px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            background: rgba(255, 250, 245, .94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: 700;
+            color: var(--rose);
+        }
+
+        .logo span {
+            color: var(--dusty);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--dusty);
+        }
+
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: transparent;
+            color: var(--rose);
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* GENERAL */
+
+        .container {
+            width: 84%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .section {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: var(--rose);
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            color: #927780;
+            margin-bottom: 35px;
+        }
+
+        .flower {
+            color: var(--dusty);
+            margin-right: 8px;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 590px;
+            padding-top: 120px;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(248,233,229,.96),
+                    rgba(248,233,229,.76)
+                ),
+                url("https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1800")
+                center/cover;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .japanese-text {
+            font-size: 15px;
+            letter-spacing: 5px;
+            color: var(--rose);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(40px, 6vw, 65px);
+            line-height: 1.2;
+            color: var(--rose);
+            font-weight: 600;
+        }
+
+        .hero h1 span {
+            font-family: 'Caveat', cursive;
+            color: var(--dusty);
+        }
+
+        .hero-description {
+            margin-top: 18px;
+            font-size: 15px;
+            color: #795e67;
+            line-height: 1.8;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 25px;
+            background: var(--dusty);
+            color: white;
+            border-radius: 30px;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .hero-button:hover {
+            background: var(--rose);
+            transform: translateY(-3px);
+        }
+
+        /* POLAROID */
+
+        .polaroid {
+            background: var(--paper);
+            padding: 13px 13px 35px;
+            box-shadow: 0 8px 25px rgba(130, 70, 85, .12);
+            transform: rotate(4deg);
+            position: relative;
+            width: 290px;
+            margin: auto;
+            transition: .4s;
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) translateY(-8px);
+        }
+
+        .polaroid img {
+            display: block;
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            background: var(--pink);
+        }
+
+        .polaroid p {
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-family: 'Caveat', cursive;
+            font-size: 22px;
+            color: var(--rose);
+        }
+
+        .tape {
+            position: absolute;
+            top: -12px;
+            left: 35%;
+            width: 90px;
+            height: 25px;
+            background: rgba(217, 140, 155, .5);
+            transform: rotate(-5deg);
+            z-index: 2;
+        }
+
+        /* ABOUT */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        .paper-card {
+            position: relative;
+            background: var(--paper);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 4px 18px 5px 18px;
+            box-shadow: 0 6px 15px rgba(130, 70, 85, .06);
+        }
+
+        .paper-card::before {
+            content: "";
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            bottom: 12px;
+            border: 1px dashed var(--border);
+            pointer-events: none;
+        }
+
+        .paper-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--rose);
+            margin-bottom: 20px;
+        }
+
+        .about-description {
+            font-size: 14px;
+            line-height: 2;
+            color: #705963;
+        }
+
+        /* BIODATA */
+
+        .biodata-list {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+        }
+
+        .biodata-item {
+            display: grid;
+            grid-template-columns: 35px 1fr;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        .biodata-item i {
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--pink);
+            color: var(--rose);
+        }
+
+        .biodata-item strong {
+            display: inline-block;
+            min-width: 100px;
+            font-weight: 600;
+        }
+
+        /* HOBBIES */
+
+        .hobby-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .hobby-card {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 27px 12px;
+            text-align: center;
+            transition: .3s;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-7px);
+            background: #fff2f1;
+        }
+
+        .hobby-icon {
+            width: 60px;
+            height: 60px;
+            display: grid;
+            place-items: center;
+            margin: auto auto 15px;
+            border-radius: 50%;
+            background: #f9dce0;
+            font-size: 24px;
+            color: var(--rose);
+        }
+
+        .hobby-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* GALLERY */
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        .gallery-item {
+            background: var(--paper);
+            padding: 10px 10px 32px;
+            box-shadow: 0 6px 18px rgba(130, 70, 85, .1);
+            cursor: pointer;
+            transition: .3s;
+            position: relative;
+        }
+
+        .gallery-item:nth-child(1) {
+            transform: rotate(-3deg);
+        }
+
+        .gallery-item:nth-child(2) {
+            transform: rotate(2deg);
+        }
+
+        .gallery-item:nth-child(3) {
+            transform: rotate(-1deg);
+        }
+
+        .gallery-item:hover {
+            transform: rotate(0deg) translateY(-8px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+            background: var(--pink);
+        }
+
+        .gallery-item p {
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-family: 'Caveat', cursive;
+            color: var(--rose);
+            font-size: 19px;
+        }
+
+        /* CONTACT */
+
+        .contact-box {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .contact-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            color: var(--rose);
+        }
+
+        .contact-box p {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #927780;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            padding: 12px 22px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            font-size: 13px;
+            color: var(--rose);
+            transition: .3s;
+        }
+
+        .social-links a:hover {
+            background: var(--pink);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 28px 15px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            background: var(--paper);
+            font-family: 'Caveat', cursive;
+            font-size: 22px;
+            color: var(--rose);
+        }
+
+        /* SAKURA */
+
+        .petal {
+            position: fixed;
+            top: -30px;
+            z-index: 999;
+            pointer-events: none;
+            color: #df91a3;
+            animation: fall linear forwards;
+            opacity: .7;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-30px) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: .8;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* IMAGE MODAL */
+
+        .image-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(45, 30, 35, .85);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .image-modal.show {
+            display: flex;
+        }
+
+        .image-modal img {
+            max-width: 90%;
+            max-height: 85vh;
+            border: 10px solid var(--paper);
+            border-bottom-width: 35px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            color: white;
+            font-size: 35px;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .container {
+                width: 90%;
+            }
+
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .nav-links {
+                gap: 18px;
+            }
+
+            .hero-content {
+                gap: 25px;
+            }
+
+            .polaroid {
+                width: 240px;
+            }
+
+            .polaroid img {
+                height: 220px;
+            }
+
+            .gallery-item img {
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                height: 65px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 65px;
+                left: 0;
+                width: 100%;
+                background: var(--paper);
+                padding: 20px;
+                flex-direction: column;
+                gap: 22px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .hero {
+                padding-top: 115px;
+                padding-bottom: 60px;
+                text-align: center;
+                min-height: auto;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .polaroid {
+                width: 245px;
+            }
+
+            .section {
+                padding: 65px 0;
+            }
+
+            .section-title {
+                font-size: 27px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hobby-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 0 15px;
+            }
+
+            .gallery-item img {
+                height: 250px;
+            }
+
+            .contact-box {
+                padding: 30px 18px;
+            }
+
+            .biodata-item strong {
+                min-width: 85px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+        <a href="#home" class="logo">
+            Hilma Diary <span>✿</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Buka menu" aria-expanded="false">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#hobbies">Hobbies</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+        <div class="container hero-content">
+
+            <div class="hero-text">
+                <p class="japanese-text">はじめまして ✿</p>
+
+                <h1>
+                    Hello, this is
+                    <br>
+                    Hilma's <span>world.</span>
+                </h1>
+
+                <p class="hero-description">
+                    A little collection of things about me.
+                    <br>
+                    Welcome to my personal diary ♡
+                </p>
+
+                <a href="#about" class="hero-button">
+                    Get to know me <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="polaroid">
+                <div class="tape"></div>
+
+                <img src="profile.png"
+                     alt="Foto profil"
+                     onerror="this.style.opacity='.15'">
+
+                <p>That's me ♡</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ABOUT & BIODATA -->
+
+    <section class="section" id="about">
+        <div class="container">
+
+            <h2 class="section-title">
+                <span class="flower">✿</span>
+                A little about me
+            </h2>
+
+            <p class="section-subtitle">
+                Some little things that make me, me.
+            </p>
+
+            <div class="about-grid">
+
+                <div class="paper-card">
+                    <h3>Dear, visitor ♡</h3>
+
+                    <p class="about-description">
+                        Halo, aku seseorang yang senang belajar hal baru
+                        dan juga berdiskusi tentang banyak hal.
+
+                        <br><br>
+
+                        Aku suka mengeksplorasi hal baru,
+                        menikmati suasana yang tenang,
+                        dan mengumpulkan banyak kenangan
+                        kecil dalam hidup.
+                    </p>
+                </div>
+
+                <div class="paper-card">
+                    <h3>My Biodata</h3>
+
+                    <div class="biodata-list">
+
+                        <div class="biodata-item">
+                            <i class="fas fa-user"></i>
+                            <div>
+                                <strong>Nama</strong>
+                                : Hilma Hanania Wahdah
+                            </div>
+                        </div>
+
+                        <div class="biodata-item">
+                            <i class="fas fa-calendar"></i>
+                            <div>
+                                <strong>Tanggal lahir</strong>
+                                : 24 February 2007
+                            </div>
+                        </div>
+
+                        <div class="biodata-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div>
+                                <strong>Pendidikan</strong>
+                                : University Muhammadiyah Prof Dr Hamka
+                            </div>
+                        </div>
+
+                        <div class="biodata-item">
+                            <i class="fas fa-location-dot"></i>
+                            <div>
+                                <strong>Domisili</strong>
+                                : Jakarta, Indonesia
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- HOBBIES -->
+
+    <section class="section" id="hobbies">
+        <div class="container">
+
+            <h2 class="section-title">
+                <span class="flower">✿</span>
+                Things I love
+            </h2>
+
+            <p class="section-subtitle">
+                A few things that make my days better.
+            </p>
+
+            <div class="hobby-grid">
+
+                <div class="hobby-card">
+                    <div class="hobby-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h4>Music</h4>
+                </div>
+
+                <div class="hobby-card">
+                    <div class="hobby-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h4>Membaca Buku</h4>
+                </div>
+
+                <div class="hobby-card">
+                    <div class="hobby-icon">
+                        <i class="fas fa-pencil-alt"></i>
+                    </div>
+                    <h4>Menggambar Sketsa</h4>
+                </div>
+
+                <div class="hobby-card">
+                    <div class="hobby-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h4>Memasak</h4>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+
+    <section class="section" id="gallery">
+        <div class="container">
+
+            <h2 class="section-title">
+                <span class="flower">✿</span>
+                Little memories
+            </h2>
+
+            <p class="section-subtitle">
+                A few pictures from my little world.
+            </p>
+
+            <div class="gallery-grid">
+
+                <div class="gallery-item">
+                    <img src="gallery1.png"
+                         alt="Gallery photo 1"
+                         onclick="openImage(this.src)"
+                         onerror="this.style.opacity='.15'">
+
+                    <p>Sweet moments ♡</p>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="gallery2.png"
+                         alt="Gallery photo 2"
+                         onclick="openImage(this.src)"
+                         onerror="this.style.opacity='.15'">
+
+                    <p>Lovely days</p>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="gallery3.png"
+                         alt="Gallery photo 3"
+                         onclick="openImage(this.src)"
+                         onerror="this.style.opacity='.15'">
+
+                    <p>Little happiness</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+   <!-- CONTACT -->
+
+<section class="section" id="contact">
+    <div class="container">
+
+        <div class="contact-box">
+            <h2>Let's be friends ♡</h2>
+
+            <p>
+                Thank you for stopping by.
+                Feel free to say hello!
+            </p>
+
+            <div class="social-links">
+
+                <a href="https://www.instagram.com/hidwellna.hhw?jplx=MW1mYnVoeG1odHNqOA=="
+   target="_blank"
+   rel="noopener noreferrer">
+    <i class="fab fa-instagram"></i>
+    Instagram
+</a>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        Made with love ♡ Thank you for visiting my page.
+    </footer>
+
+    <!-- IMAGE MODAL -->
+
+    <div class="image-modal" id="imageModal">
+
+        <button class="modal-close"
+                onclick="closeImage()"
+                aria-label="Tutup gambar">
+            &times;
+        </button>
+
+        <img id="modalImage" src="" alt="Preview gallery">
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        // MOBILE MENU
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function () {
+
+            const isOpen = navLinks.classList.toggle("show");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+            menuToggle.innerHTML = isOpen
+                ? '<i class="fas fa-xmark"></i>'
+                : '<i class="fas fa-bars"></i>';
+
+        });
+
+        // CLOSE MENU AFTER CLICK
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+
+            link.addEventListener("click", function () {
+
+                navLinks.classList.remove("show");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+
+            });
+
+        });
+
+        // GALLERY MODAL
+
+        function openImage(src) {
+
+            const modal = document.getElementById("imageModal");
+
+            document.getElementById("modalImage").src = src;
+
+            modal.classList.add("show");
+
+        }
+
+        function closeImage() {
+
+            document.getElementById("imageModal").classList.remove("show");
+
+        }
+
+        document.getElementById("imageModal").addEventListener("click", function(e) {
+
+            if (e.target === this) {
+                closeImage();
+            }
+
+        });
+
+        // ESCAPE TO CLOSE MODAL
+
+        document.addEventListener("keydown", function(e) {
+
+            if (e.key === "Escape") {
+                closeImage();
+            }
+
+        });
+
+        // SAKURA FALLING ANIMATION
+
+        function createPetal() {
+
+            const petal = document.createElement("div");
+
+            petal.classList.add("petal");
+
+            petal.innerHTML = "✿";
+
+            petal.style.left = Math.random() * 100 + "vw";
+
+            petal.style.fontSize =
+                (Math.random() * 10 + 12) + "px";
+
+            petal.style.animationDuration =
+                (Math.random() * 5 + 6) + "s";
+
+            document.body.appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, 12000);
+
+        }
+
+        // Buat sakura setiap 900ms
+
+        setInterval(createPetal, 900);
+
+        // ACTIVE NAVIGATION
+
+        const sections = document.querySelectorAll("section[id]");
+
+        const navigationLinks = document.querySelectorAll(".nav-links a");
+
+        window.addEventListener("scroll", function() {
+
+            let current = "";
+
+            sections.forEach(section => {
+
+                const sectionTop = section.offsetTop - 120;
+
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute("id");
+                }
+
+            });
+
+            navigationLinks.forEach(link => {
+
+                link.classList.remove("active");
+
+                if (link.getAttribute("href") === "#" + current) {
+                    link.classList.add("active");
+                }
+
+            });
+
+        });
+    </script>
+
+</body>
+</html
